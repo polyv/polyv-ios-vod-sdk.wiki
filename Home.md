@@ -1,8 +1,8 @@
-# 保利威视 iOS 点播 SDK 接入指南
+# POLYV iOS VOD SDK 接入指南
 
 ## 概述
 
-保利威视 iOS 点播 SDK 是由广州易方信息科技股份有限公司开发的，一款基于 IJKplayer 的 iOS 点播视频播放、下载的播放器。本项目是集成了保利威视点播 SDK 的 Demo 项目，以源代码的形式详细展示了其中播放器的使用、播放器功能扩展、皮肤创建、皮肤接入、下载器使用、下载器扩展等功能。开发者下载或 Git Clone 本项目，经过简单的配置就可运行 Demo。
+POLYV iOS VOD SDK（保利威视 iOS 点播 SDK）是由广州易方信息科技股份有限公司开发的，一款基于 IJKplayer 的 iOS 点播视频播放、下载的播放器。本项目是集成了保利威视点播 SDK 的 Demo 项目，以源代码的形式详细展示了其中播放器的使用、播放器功能扩展、皮肤创建、皮肤接入、下载器使用、下载器扩展等功能。开发者下载或 Git Clone 本项目，经过简单的配置就可运行 Demo。
 
 Demo 项目基于现保利威视网校产品的接口进行搭建，模拟了一个网校 APP 的基本业务逻辑，充分展示如何使用点播 SDK 搭建属于自己的网校平台。
 
@@ -144,4 +144,120 @@ PolyvVodSDKDemo
 
 ## 开发准备
 
+### 开发环境
+
+- Xcode 最新版本；
+- CocoaPods 最新版本；
+
+### 项目准备
+
+安装 Podfile 所需要的 CocoaPods 库。
+
+```shell
+pod install
+```
+
+配置项目，设置支持方向（Device Orientation）：横屏竖屏都需要支持。
+
+![](https://ws2.sinaimg.cn/large/006tKfTcgy1fj2wocdf4jj30e004wwef.jpg)
+
 ## 快速开始
+
+### 部署播放器
+
+为了更方便布局和实现自动布局，需要在页面上布局一个用于放置播放器的 UIView 对象，如 `PLVCourseDetailController` 页面。
+
+```objective-c
+// 初始化播放器
+PLVVodSkinPlayerController *player = [[PLVVodSkinPlayerController alloc] initWithNibName:nil bundle:nil];
+[player addPlayerOnPlaceholderView:self.playerPlaceholder rootViewController:self];
+self.player = player;
+
+// 获取 video 对象，并设置播放器
+self.player.video = video;
+```
+
+无需编译一行布局代码，播放器就可以实现自动布局，以及半屏/全屏的切换。
+
+若需获取播放器回调信息，可通过 IJKplayer 通知回调进行监听处理。
+
+### 部署下载器
+
+下载器的使用主要通过 `PLVVodDownloadManager` 单例对象的调用实现。`PLVVodDownloadManager` 主要负责下载队列的管理；而每个视频的下载信息回调，则由 `PLVVodDownlaodInfo` 对象来完成，每次加入下载队列，可相应获得一个 `PLVVodDownlaodInfo` 对象，当然也可以通过 `PLVVodDownloadManager` 单例对象，一次获得所有的下载信息。在 `PLVVodDownlaodInfo` 对象，实现其回调 Block 就可实现下载信息回调处理。
+
+下载器的使用详见 `PLVDownloadListController` 的实现。
+
+为实现后台下载，需要在 `AppDelegate.m` 中对下载器进行配置：
+
+```objective-c
+// 为后台下载进行桥接
+- (void)application:(UIApplication *)application handleEventsForBackgroundURLSession:(NSString *)identifier completionHandler:(void (^)(void))completionHandler {
+	[PLVVodDownloadManager sharedManager].backgroundCompletionHandler = completionHandler;
+}
+```
+
+加入下载队列：
+
+```objective-c
+PLVVodDownloadInfo *info = [[PLVVodDownloadManager sharedManager] downloadVideo:video];
+```
+
+下载信息获取：
+
+```objective-c
+__weak typeof(self) weakSelf = self;
+PLVVodDownloadManager *downloadManager = [PLVVodDownloadManager sharedManager];
+
+// 获取当前以及历史下载信息列表
+[downloadManager requestDownloadInfosWithCompletion:^(NSArray<PLVVodDownloadInfo *> *downloadInfos) {
+	weakSelf.downloadInfos = downloadInfos.mutableCopy;
+	// 在主线程刷新UI
+}];
+
+// 所有下载完成回调
+downloadManager.completeBlock = ^{
+	// 在主线程刷新UI
+};
+
+// 下载错误回调
+[PLVVodDownloadManager sharedManager].downloadErrorHandler = ^(PLVVodVideo *video, NSError *error) {
+	NSLog(@"download error: %@\n%@", video, error);
+};
+```
+
+下载队列操作：
+
+```objective-c
+PLVVodDownloadManager *downloadManager = [PLVVodDownloadManager sharedManager];
+// 开始队列下载
+[downloadManager startDownload];
+
+// 开始队列下载
+[downloadManager stopDownload];
+
+// 移除下载
+[downloadManager removeDownloadWithVid:downloadInfo.video.vid error:nil];
+```
+
+下载信息更新：
+
+```objective-c
+PLVVodDownloadInfo *info;
+
+// 下载状态改变回调
+info.stateDidChangeBlock = ^(PLVVodDownloadInfo *info) {
+	// 在主线程刷新UI
+};
+// 下载进度回调
+info.progressDidChangeBlock = ^(PLVVodDownloadInfo *info) {
+	//NSLog(@"vid: %@, progress: %f", info.vid, info.progress);
+	// 在主线程刷新UI
+};
+// 下载速率回调
+info.bytesPerSecondsDidChangeBlock = ^(PLVVodDownloadInfo *info) {
+	NSString *speedString = [NSByteCountFormatter stringFromByteCount:info.bytesPerSeconds countStyle:NSByteCountFormatterCountStyleFile];
+	speedString = [speedString stringByAppendingFormat:@"/s"];
+	// 在主线程刷新UI
+};
+
+```
