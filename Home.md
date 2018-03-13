@@ -1,4 +1,4 @@
-# POLYV iOS VOD SDK 接入指南
+# POLYV iOS VOD SDK 2.0 接入指南
 
 ## 概述
 
