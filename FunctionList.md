@@ -1,6 +1,16 @@
-# POLYV iOS VOD SDK 功能列表
+# 点播 SDK 功能列表
 
-POLYV iOS VOD SDK 包含配置器、播放器与下载器三大模块，下面对其分别进行叙述：
+点播 SDK 全部功能，除了核心业务功能在 CocoaPods 平台的 `PolyvVodSDK`，还包含一部分非核心业务的功能以开源的形式放置到 `PolyvVodSDKDemo/PolyvOpenSourceModule` 目录，以及部分通过 CocoaPods 库形式引入，开发者可根据自己的业务需求对这部分代码进行个性化修改，这些开源功能包括：
+
+- 实用分类（Category）
+- 问答模块（Exam）
+- 播放器皮肤（Skin）
+- 弹幕组件（PLVVodDanmu）
+- 定时器组件（PLVTimer）
+- 跑马灯组件（PLVMarquee）
+- 字幕组件（PLVSubtitle）
+
+点播 SDK 包含配置器、播放器与下载器三大模块，下面对其分别进行叙述：
 
 ## 配置器
 
