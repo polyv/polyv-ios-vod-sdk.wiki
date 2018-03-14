@@ -33,11 +33,51 @@ pod install
 
 ![](https://ws2.sinaimg.cn/large/006tKfTcgy1fj2wocdf4jj30e004wwef.jpg)
 
+添加相册权限请求。由于 `PLVVodSkinPlayerController` 截图后直接保存到系统相册，因此需要在 `info.plist` 添加系统相册的权限请求。
+
+添加后台播放权限。由于 `PLVVodPlayerViewController` 支持后台播放，因此需要在 `info.plist` 开启后台播放权限。
+
+```xml
+<key>NSPhotoLibraryUsageDescription</key>
+<string>允许App访问相册以保存截图</string>
+
+<key>UIBackgroundModes</key>
+<array>
+	<string>audio</string>
+</array>
+```
+
 ### 加入开源组件（可选）
 
+1. 直接拖入 `PolyvVodSDKDemo/PolyvOpenSourceModule` 文件夹，Destination: Copy items if needed，Added folders: Create groups，Add to targets。
+2. 编辑 Podfile，添加开源组件。
 
+```ruby
+# POLYV Open Source
+pod 'PLVVodDanmu'
+pod 'PLVSubtitle'
+```
 
 ## 快速开始
+
+### 配置 SDK
+
+访问 [保利威视点播后台](http://my.polyv.net/secure/setting/api)，获取账号 API 信息。
+
+使用加密串配置账号：
+
+```objective-c
+NSString *vodKey = <#点播 SDK 加密串#>;
+NSString *decodeKey = <#加密密钥#>;
+NSString *decodeIv = <#加密向量#>;
+PLVVodSettings *settings = [PLVVodSettings settingsWithConfigString:vodKey key:decodeKey iv:decodeIv error:&error];
+```
+
+或使用 userid、readtoken、writetoken、secretkey 配置账号：
+
+```objective-c
+PLVVodSettings *settings = [PLVVodSettings settingsWithUserid:<#userid#> readtoken:<#readtoken#> writetoken:<#writetoken#> secretkey:<#secretkey#>];
+```
 
 ### 部署播放器
 
