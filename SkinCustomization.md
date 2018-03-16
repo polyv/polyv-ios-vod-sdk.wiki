@@ -12,33 +12,39 @@
 
 实现 `PLVVodPlayerSkinProtocol` 可获得以下的对象：
 
-> /// 弱引用的播放器
-> @property (nonatomic, weak) IBOutlet PLVVodPlayerViewController *delegatePlayer;
+```objective-c
+/// 弱引用的播放器
+@property (nonatomic, weak) IBOutlet PLVVodPlayerViewController *delegatePlayer;
+```
 
-实现 `PLVVodPlayerSkinProtocol` 的皮肤可获得，弱引用的播放器对象，皮肤可对播放器进行方法调用和传值。
+实现 `PLVVodPlayerSkinProtocol` 的皮肤可获得，弱引用的播放器对象，皮肤可对播放器进行方法调用和属性传值。
 
-> /// 清晰度个数
-> @property (nonatomic, assign) int qualityCount;
+```objective-c
+/// 清晰度个数
+@property (nonatomic, assign) int qualityCount;
 
-> /// 当前清晰度
-> @property (nonatomic, assign) PLVVodQuality quality;
+/// 当前清晰度
+@property (nonatomic, assign) PLVVodQuality quality;
+```
 
 皮肤可根据清晰度个数和当前清晰度设置皮肤。
 
-> /// 当前是否播放本地视频
-> @property (nonatomic, assign) BOOL localPlayback;
+```objective-c
+/// 当前是否播放本地视频
+@property (nonatomic, assign) BOOL localPlayback;
 
-> /// 当前播放速率
-> @property (nonatomic, assign) double playbackRate;
+/// 当前播放速率
+@property (nonatomic, assign) double playbackRate;
 
-> /// 当前视频拉伸方式
-> @property (nonatomic, assign) NSInteger scalingMode;
+/// 当前视频拉伸方式
+@property (nonatomic, assign) NSInteger scalingMode;
 
-> /// 字幕名称
-> @property (nonatomic, strong) NSArray<NSString *> *subtitleKeys;
+/// 字幕名称
+@property (nonatomic, strong) NSArray<NSString *> *subtitleKeys;
 
-> /// 选中的字幕名称
-> @property (nonatomic, copy) NSString *selectedSubtitleKey;
+/// 选中的字幕名称
+@property (nonatomic, copy) NSString *selectedSubtitleKey;
+```
 
 皮肤可根据该信息改变皮肤样式。
 
