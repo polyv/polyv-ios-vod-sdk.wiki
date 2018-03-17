@@ -6,4 +6,4 @@
 - [SDK 配置](./SDKSettings)
 - [皮肤定制](./SkinCustomization)
 - [播放器配置](./PlayerSettings)
-
+- [API 文档](./API.md)
