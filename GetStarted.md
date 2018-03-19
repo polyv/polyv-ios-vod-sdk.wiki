@@ -177,3 +177,30 @@ info.bytesPerSecondsDidChangeBlock = ^(PLVVodDownloadInfo *info) {
 };
 
 ```
+
+## 知识补充与建议
+
+### CocoaPods 使用
+
+为了与依赖库接口，本 Demo 项目使用 CocoaPods 管理依赖库，因此需要了解 CocoaPods 的基本操作。
+
+首先需要确保本机是否已安装最新版本的 CocoaPods：
+
+```sehll
+➜  POVPlayer git:(master) ✗ pod --version
+1.4.0
+```
+
+如果没有输出版本，则需要到 [CocoaPods 官网](https://cocoapods.org/) 下载最新版本进行安装。
+
+安装 Podfile 所指定的库：
+
+```shell
+pod install
+```
+
+更新 pod 库：
+
+```shell
+pod update
+```
