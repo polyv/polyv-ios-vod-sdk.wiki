@@ -20,7 +20,7 @@
 
 ## 播放器播放逻辑流图
 
-![播放流图](http://repo.polyv.net/ios/documents/vodsdk/Asset/player_flow.jpg)
+![](https://ws1.sinaimg.cn/large/006tNc79gy1fpj55xubhfj31kw1uknfx.jpg)
 
 ## `PLVVodPlayerViewController` 功能配置
 
