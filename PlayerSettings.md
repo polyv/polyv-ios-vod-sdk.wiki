@@ -42,7 +42,7 @@ player.autoContinue = YES;
 [player setVideo:video quality:quality];
 ```
 
-#### 开启|关闭广告
+### 开启|关闭广告
 
 ```objective-c
 /// 是否开启广告，默认 NO
@@ -55,7 +55,7 @@ player.autoContinue = YES;
 > 
 > 片头广告播放完成后，自动播放片头，若没有片头，或关闭了片头，则自动播放正片。此时不会应用自动播放（`autoplay`）的设置。
 
-#### 开启|关闭片头
+### 开启|关闭片头
 
 ```objective-c
 /// 是否播放片头，默认 NO
@@ -68,7 +68,7 @@ player.autoContinue = YES;
 > 
 > 此时不会应用自动播放（`autoplay`）的设置。
 
-#### 开启|关闭记忆播放位置
+### 开启|关闭记忆播放位置
 
 ```objective-c
 /// 是否开启记忆播放位置，默认 NO
@@ -81,7 +81,7 @@ player.autoContinue = YES;
 > 
 > 视频播放完成后，会清除该视频记录的播放位置。
 
-#### 开启|关闭本地视频优先播放
+### 开启|关闭本地视频优先播放
 
 ```objective-c
 /// 本地视频优先播放，默认为 YES
@@ -98,7 +98,7 @@ player.autoContinue = YES;
 
 开发者可以根据播放器的 `localPlayback` 属性判断当前播放的到底是在线视频还是离线视频。
 
-#### 设置跑马灯
+### 设置跑马灯
 
 ```objective-c
 /// 跑马灯
@@ -122,7 +122,7 @@ player.marquee = marquee;
 > 
 > 跑马灯功能目前并无与点播后台跑马灯接口接入，因此所有数据都是本地数据。
 
-#### 切换清晰度
+### 切换清晰度
 
 ```objective-c
 /**
@@ -135,7 +135,7 @@ player.marquee = marquee;
 
 播放器支持切换来自点播后台所提供的清晰度。切换清晰度，应只调用 `-switchQuality:` 方法。若需要知道该视频支持哪些清晰度，可读取 `PLVVodVideo` 对象的 `qualityCount` 属性，以获取可用的清晰度数量。
 
-#### 切换线路
+### 切换线路
 
 ```objective-c
 /// 路由线路，仅对加密视频有效，传入 POVVodVideo 对象中 availableRouteLines 数组的元素
@@ -144,7 +144,7 @@ player.marquee = marquee;
 
 切换线路指切换视频所访问的 CDN 服务商，加密的点播视频保利威视提供了多种线路切换，设置该属性即可完成线路的切换。线路来源可从 `PLVVodVideo` 对象的 `availableRouteLines` 选取。
 
-#### 设置皮肤
+### 设置皮肤
 
 ```objective-c
 /// 播放控制
@@ -153,7 +153,7 @@ player.marquee = marquee;
 
 播放器皮肤需要外部自定义（可参考 `PLVVodPlayerSkin` 的实现），只需遵守并实现 `PLVVodPlayerSkinProtocol` 的接口即可作为皮肤传入播放器，不限定实现的类型。具体皮肤的定制，可参考 [皮肤定制](./SkinCustomization)。
 
-#### 开启|关闭后台播放
+### 开启|关闭后台播放
 
 ```objective-c
 /// 是否允许后台播放
