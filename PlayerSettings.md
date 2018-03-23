@@ -36,7 +36,7 @@
 // 开启播放器功能
 player.enableAd = YES;
 player.enableTeaser = YES;
-player.autoContinue = YES;
+player.rememberLastPosition = YES;
 
 // 设置 `PLVVodVideo` 对象
 [player setVideo:video quality:quality];
