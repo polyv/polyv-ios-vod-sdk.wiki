@@ -5,3 +5,5 @@
 | 版本                                                         | 发布日期   |
 | ------------------------------------------------------------ | ---------- |
 | [2.0.0](http://repo.polyv.net/ios/documents/vodsdk/2.0.0+180321/) | 2018-03-21 |
+
+[更新日志](https://github.com/polyv/polyv-ios-vod-sdk/blob/master/CHANGELOG.md)
