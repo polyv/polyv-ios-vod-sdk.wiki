@@ -81,7 +81,7 @@ PLVVodSettings *settings = [PLVVodSettings settingsWithUserid:<#userid#> readtok
 
 ### 部署播放器
 
-为了更方便布局和实现自动布局，需要在页面上布局一个用于放置播放器的 UIView 对象，如 `PLVCourseDetailController` 页面。
+为了更方便布局和实现自动布局，需要在页面上布局一个用于放置播放器的 UIView 对象，如 `PLVCourseDetailController` 或 `PLVSimpleDetailController` 页面。
 
 ```objective-c
 // 初始化播放器
