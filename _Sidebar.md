@@ -2,8 +2,10 @@
 
 - [项目描述](./Home)
 - [接入指南](./GetStarted)
+- [1.x.x 迁移指南](./ShiftGuide)
 - [功能列表](./FunctionList)
 - [SDK 配置](./SDKSettings)
 - [皮肤定制](./SkinCustomization)
 - [播放器配置](./PlayerSettings)
 - [API 文档](./API)
+- [运行企业版应用](./RunEnterpriseApp)
