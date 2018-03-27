@@ -314,7 +314,7 @@ typedef NS_ENUM(NSInteger, PLVVodMovieScalingMode) {
 > 
 > 切换视频时，该值会进行归零。
 
-### 获取手势类型与调
+### 获取手势类型与回调
 
 ```objective-c
 /// 识别手势类型
