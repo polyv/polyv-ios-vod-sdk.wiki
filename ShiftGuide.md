@@ -221,9 +221,8 @@ PLVVodDownloadInfo *info = [downloadManager downloadVideo:self.video];
 ```objective-c
 // 获取 `PLVVodDownloadInfo` 对象
 PLVVodDownloadInfo *info;
-__weak typeof(self) weakSelf = self;
 info.progressDidChangeBlock = ^(PLVVodDownloadInfo *info) {
-	NSLog(@"downlaod %@ progress: %@", weakSelf.video.vid, [NSNumberFormatter localizedStringFromNumber:@(info.progress) numberStyle:NSNumberFormatterPercentStyle]);
+	NSLog(@"downlaod %@ progress: %@", info.vid, [NSNumberFormatter localizedStringFromNumber:@(info.progress) numberStyle:NSNumberFormatterPercentStyle]);
 };
 ```
 
