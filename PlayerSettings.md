@@ -375,15 +375,23 @@ typedef NS_ENUM(NSInteger, PLVVodGestureType) {
 ```objective-c
 /// 是否就绪播放
 @property (nonatomic, assign, readonly) BOOL preparedToPlay;
+/// 是否就绪播放回调
+@property (nonatomic, copy) void (^preparedToPlayHandler)(PLVVodPlayerViewController *player);
 
 /// 播放状态
 @property (nonatomic, assign, readonly) PLVVodPlaybackState playbackState;
+/// 播放状态回调
+@property (nonatomic, copy) void (^playbackStateHandler)(PLVVodPlayerViewController *player);
 
 /// 加载状态
 @property (nonatomic, assign, readonly) PLVVodLoadState loadState;
+/// 加载状态回调
+@property (nonatomic, copy) void (^loadStateHandler)(PLVVodPlayerViewController *player);
 
 /// 是否播放结束
 @property (nonatomic, assign, readonly) BOOL reachEnd;
+/// 播放结束回调
+@property (nonatomic, copy) void (^reachEndHandler)(PLVVodPlayerViewController *player);
 
 /// 播放状态
 typedef NS_ENUM(NSInteger, PLVVodPlaybackState) {
@@ -404,32 +412,7 @@ typedef NS_OPTIONS(NSUInteger, PLVVodLoadState) {
 };
 ```
 
-视频播放状态、载入状态以及播放器状态可直接从这些属性获取。若需状态回调，还需注册监听 IJKplayer 的事件通知。以下列出常用的通知名称。
-
-```objective-c
-/// 播放就绪通知
-IJKMediaPlaybackIsPreparedToPlayDidChangeNotification
-
-/// 媒体加载状态变更通知
-IJKMoviePlayerLoadStateDidChangeNotification
-
-/// 播放结束通知
-IJKMoviePlayerPlaybackDidFinishNotification
-IJKMoviePlayerPlaybackDidFinishReasonUserInfoKey
-
-/// 播放状态变更通知
-IJKMoviePlayerPlaybackStateDidChangeNotification
-
-/// 第一帧渲染通知
-IJKMoviePlayerFirstVideoFrameRenderedNotification
-IJKMoviePlayerFirstAudioFrameRenderedNotification
-IJKMoviePlayerFirstAudioFrameDecodedNotification
-IJKMoviePlayerFirstVideoFrameDecodedNotification
-IJKMoviePlayerOpenInputNotification
-
-/// 跳转完成通知
-IJKMPMoviePlayerAccurateSeekCompleteNotification
-```
+视频播放状态、载入状态以及播放器状态及其状态变更回调可直接从这些属性获取与实现。
 
 #### 便利状态
 
