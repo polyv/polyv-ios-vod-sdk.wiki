@@ -29,6 +29,14 @@ pod 'PolyvVodSDK'
 pod install
 ```
 
+若只是更新版本，则只需要更新 Pod：
+
+```ruby
+pod update
+```
+
+
+
 配置项目，设置支持方向（Device Orientation）：横屏竖屏都需要支持。
 
 ![](https://ws2.sinaimg.cn/large/006tKfTcgy1fj2wocdf4jj30e004wwef.jpg)
