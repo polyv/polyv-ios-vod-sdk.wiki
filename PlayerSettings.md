@@ -49,7 +49,7 @@ player.rememberLastPosition = YES;
 @property (nonatomic, strong) NSDictionary<NSString *, id> *viewlogExtraParams;
 ```
 
-播放器在播放过程中，会按照其管理的心跳机制进行 viewlog 日志发送，该日志为用户播放信息。除了播放器记录的维度，开发者还可自定义部分参数。具体参数含义与用法，还需联系保利威视技术支持获得帮助。
+播放器在播放过程中，会按照其管理的心跳机制进行 viewlog 日志发送，该日志为用户播放信息。除了播放器记录的维度，开发者还可自定义部分参数。具体参数含义与用法，还需联系保利威技术支持获得帮助。
 
 ### 开启|关闭广告
 
@@ -170,7 +170,7 @@ player.marquee = marquee;
 @property (nonatomic, copy) NSString *routeLine;
 ```
 
-切换线路指切换视频所访问的 CDN 服务商，加密的点播视频保利威视提供了多种线路切换，设置该属性即可完成线路的切换。线路来源可从 `PLVVodVideo` 对象的 `availableRouteLines` 选取。
+切换线路指切换视频所访问的 CDN 服务商，加密的点播视频保利威提供了多种线路切换，设置该属性即可完成线路的切换。线路来源可从 `PLVVodVideo` 对象的 `availableRouteLines` 选取。
 
 ### 设置皮肤
 
