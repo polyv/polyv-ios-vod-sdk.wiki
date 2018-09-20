@@ -2,7 +2,7 @@
 
 ## 概述
 
-POLYV iOS VOD SDK（保利威视 iOS 点播 SDK，以下简称“点播 SDK”）是由广州易方信息科技股份有限公司开发维护，一款基于 IJKplayer 的 iOS 点播视频播放、下载的播放器。
+POLYV iOS VOD SDK（保利威 iOS 点播 SDK，以下简称“点播 SDK”）是由广州易方信息科技股份有限公司开发维护，一款基于 IJKplayer 的 iOS 点播视频播放、下载的播放器。
 
 点播 SDK 已独立打包并发布到 CocoaPods 平台，Pod 名称为 `PolyvVodSDK`，开发者可直接通过 CocoaPods 直接依赖，详见本项目中 `Podfile` 的使用。详细的接入指南可参见 [接入指南](./GetStarted)。
 
