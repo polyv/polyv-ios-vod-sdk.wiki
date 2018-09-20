@@ -62,7 +62,7 @@ NSLog(@"settings: %@", settings);
 
 ### 配置额外的日志统计信息
 
-用户若希望在保利威视的点播日志系统中加入终端用户（App 的使用者）信息，可配置以下属性：
+用户若希望在保利威的点播日志系统中加入终端用户（App 的使用者）信息，可配置以下属性：
 
 - `PLVVodSettings` 对象的 `viewerId` 字符串属性。该属性用于指定观看者 ID。
 - `PLVVodSettings` 对象的 `viewerName` 字符串属性。该属性用于指定观看者昵称。
