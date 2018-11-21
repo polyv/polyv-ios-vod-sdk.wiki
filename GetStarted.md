@@ -64,6 +64,9 @@ pod update
 # POLYV Open Source
 pod 'PLVVodDanmu'
 pod 'PLVSubtitle'
+
+# 若支持ios8，此组件必选，因为ios9 及以上才支持UIStackView
+pod 'FDStackView'
 ```
 
 ## 快速开始
